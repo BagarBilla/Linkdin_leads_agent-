@@ -81,45 +81,51 @@ async def generate_initial_message(lead: dict) -> str:
     headline = lead.get("headline") or "Not available"
     company = lead.get("company") or "Not available"
 
-    # Build a query based on the HR's professional role
     retrieval_query = """
-        Retrieve information about Srinath University's academic programs,
-        student specializations, and placement capabilities.
-
-        Prioritize information relevant to corporate recruitment across
-        the following departments and domains:
-
-        1. Engineering:
-           Computer Science, Mechanical, Civil, Electrical and Electronics.
-
-        2. Computer Applications and IT:
-           BCA, MCA, Cybersecurity, Generative AI, Web Development,
-           Cloud Computing and Software Development.
-
-        3. Management and Commerce:
-           BBA, MBA, Business Analytics, Finance, Banking,
-           Digital Marketing and Commerce.
-
-        4. Sciences and Biotechnology:
-           Biotechnology, Agriculture, Physics, Chemistry,
-           Mathematics and other applied sciences.
-
-        5. Pharmacy and Healthcare:
-           B.Pharm, D.Pharm, Nursing and related healthcare programs.
-
-        6. Law, Media and Humanities:
-           Corporate Law, Legal Studies, Journalism,
-           Mass Communication and other related programs.
-
-        Also retrieve relevant information about:
-        - Campus placement activities.
-        - Corporate associates and hiring partners.
-        - Industry exposure and institutional strengths.
-        - Placement infrastructure and student readiness.
-
-        Return factual information that can be used to introduce
-        the university to HR professionals for campus recruitment.
-        """
+    Retrieve information about Srinath University's academic programs,
+    student specializations, and placement capabilities, specifically
+    related to Information Technology and Computer Science recruitment.
+    
+    Prioritize information about:
+    - Computer Science and Engineering.
+    - BCA and MCA programs.
+    - Software Development and Web Development.
+    - Artificial Intelligence and Generative AI.
+    - Cybersecurity and Cloud Computing.
+    - Other relevant IT and technology specializations.
+    
+    Also retrieve relevant information about:
+    - Campus placement activities and recent placement drives.
+    - Corporate associates and IT hiring partners.
+    - Industry exposure, practical learning, and technical skills.
+    - Placement infrastructure and student readiness.
+    
+    Use the retrieved information to draft a SHORT, professional,
+    and personalized initial LinkedIn outreach message to an HR
+    professional working in the IT industry.
+    
+    MESSAGE REQUIREMENTS:
+    1. Keep the message concise, ideally 5–6 sentences.
+    2. Introduce Srinath University briefly.
+    3. Highlight relevant IT programs and student capabilities.
+    4. Briefly mention placement activities or corporate associations
+       wherever relevant.
+    5. Express interest in exploring campus placement or recruitment
+       opportunities with their organization.
+    6. End with a polite, natural call to action.
+    
+    IMPORTANT:
+    - Focus exclusively on IT and technology-related recruitment.
+    - Do not include information about unrelated departments.
+    - Avoid lengthy university introductions and excessive details.
+    - Do not make the message sound overly promotional or robotic.
+    - Keep the tone professional, friendly, and conversational.
+    - Make the message suitable for a first-degree LinkedIn connection.
+    - Do not exceed 6 sentences.
+    
+    The final output should be ready to send as an initial LinkedIn
+    message without requiring significant editing.
+    """
 
     # Retrieve relevant information from ChromaDB
     college_context = retrieve_context(
